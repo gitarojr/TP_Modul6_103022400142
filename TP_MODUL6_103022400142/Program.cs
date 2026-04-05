@@ -4,9 +4,20 @@ class Program
 {
     static void Main(string[] args)
     {
-        SayaMusicTrack lagu1 = new SayaMusicTrack("Lagu A");
+        try
+        {
+            SayaMusicTrack lagu = new SayaMusicTrack("Lagu Testing");
 
-        lagu1.IncreasePlayCount(5);
-        lagu1.PrintTrackDetails();
+            for (int i = 0; i < 100; i++)
+            {
+                lagu.IncreasePlayCount(10000000);
+            }
+
+            lagu.PrintTrackDetails();
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e.Message);
+        }
     }
 }

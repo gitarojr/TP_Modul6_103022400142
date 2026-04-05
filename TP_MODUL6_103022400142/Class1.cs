@@ -1,33 +1,49 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace TP_MODUL6_103022400142
+class SayaMusicTrack
 {
-    class SayaMusicTrack
+    private int id;
+    private int playCount;
+    private string title;
+
+    public SayaMusicTrack(string title)
     {
-        private int id;
-        private int playCount;
-        private string title;
+        // PRECONDITION
+        if (title == null)
+            throw new ArgumentNullException("Title tidak boleh null");
 
-        public SayaMusicTrack(string title)
-        {
-            Random rand = new Random();
-            this.id = rand.Next(10000, 99999); // 5 digit
-            this.title = title;
-            this.playCount = 0;
-        }
+        if (title.Length > 100)
+            throw new ArgumentException("Title maksimal 100 karakter");
 
-        public void IncreasePlayCount(int count)
-        {
-            playCount += count;
-        }
+        Random rand = new Random();
+        this.id = rand.Next(10000, 99999);
+        this.title = title;
+        this.playCount = 0;
+    }
 
-        public void PrintTrackDetails()
+    public void IncreasePlayCount(int count)
+    {
+        // PRECONDITION
+        if (count > 10000000)
+            throw new ArgumentException("Penambahan play count maksimal 10.000.000");
+
+        try
         {
-            Console.WriteLine("ID: " + id);
-            Console.WriteLine("Title: " + title);
-            Console.WriteLine("Play Count: " + playCount);
+            checked
+            {
+                playCount += count;
+            }
         }
+        catch (OverflowException)
+        {
+            Console.WriteLine("Terjadi overflow!");
+        }
+    }
+
+    public void PrintTrackDetails()
+    {
+        Console.WriteLine($"ID: {id}");
+        Console.WriteLine($"Title: {title}");
+        Console.WriteLine($"Play Count: {playCount}");
     }
 }
